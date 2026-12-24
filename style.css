@@ -1,0 +1,409 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #f4f5fa;
+  background: #10131c;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 10% 0%, #20284a 0, transparent 30%),
+    #10131c;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.app {
+  width: min(100% - 32px, 760px);
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 42px 0 28px;
+}
+
+.eyebrow {
+  color: #8d9cff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+
+h1 span {
+  color: #8c9cff;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.muted {
+  color: #9399aa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.topbar .muted {
+  margin: 8px 0 0;
+}
+
+.app-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #29345d;
+  color: #aebaff;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-card {
+  background: #1a1e2b;
+  border: 1px solid #292e40;
+  padding: 20px;
+  border-radius: 18px;
+  min-width: 0;
+}
+
+.summary-card.primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(130deg, #303d75, #242c50);
+  border-color: #46568f;
+}
+
+.card-label, .card-note {
+  display: block;
+  color: #aeb5c9;
+  font-size: 12px;
+}
+
+.summary-card h2 {
+  font-size: 27px;
+  margin: 10px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.summary-card.primary h2 {
+  font-size: 35px;
+}
+
+.panel {
+  background: #191d29;
+  border: 1px solid #292e3e;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.section-heading, .history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.field label {
+  color: #bfc4d2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 13px;
+  color: #f5f6fc;
+  background: #111520;
+  border: 1px solid #30364a;
+  border-radius: 11px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #8293ff;
+}
+
+input::placeholder {
+  color: #737b91;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 5px 0 20px;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #899aff;
+}
+
+.check-row strong, .check-row small {
+  display: block;
+}
+
+.check-row strong {
+  font-size: 13px;
+}
+
+.check-row small {
+  margin-top: 4px;
+  color: #9299aa;
+  font-size: 11px;
+}
+
+.primary-button, .secondary-button {
+  border: 0;
+  border-radius: 11px;
+  min-height: 47px;
+  padding: 0 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button {
+  width: 100%;
+  color: #111522;
+  background: #a5b2ff;
+}
+
+.primary-button:active, .secondary-button:active {
+  transform: scale(0.98);
+}
+
+.count {
+  color: #9da5b8;
+  font-size: 11px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  background: #111520;
+  border: 1px solid #30364a;
+  border-radius: 11px;
+}
+
+.search-box span {
+  color: #8d9cff;
+  font-size: 24px;
+}
+
+.search-box input {
+  border: 0;
+  padding-left: 0;
+  background: transparent;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.filter-row select {
+  font-size: 12px;
+}
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: #121622;
+  border: 1px solid #292e3e;
+  border-radius: 13px;
+}
+
+.expense-icon {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #28304c;
+  font-size: 18px;
+}
+
+.expense-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-info strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.expense-meta {
+  display: block;
+  color: #939bad;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.expense-right {
+  text-align: right;
+}
+
+.expense-amount {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.delete-button {
+  margin-top: 7px;
+  padding: 4px 7px;
+  color: #ff929b;
+  background: #38232b;
+  border: 0;
+  border-radius: 7px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 35px 10px;
+  text-align: center;
+  color: #9ba2b4;
+  font-size: 13px;
+}
+
+.backup-panel h2 {
+  margin-bottom: 7px;
+}
+
+.backup-panel .muted {
+  margin: 0;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.secondary-button {
+  flex: 1;
+  color: #dce1ff;
+  background: #29314e;
+  font-size: 12px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 2px 30px;
+  color: #70798e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #dce3ff;
+  color: #111522;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.2s;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 420px) {
+  .app {
+    width: min(100% - 22px, 760px);
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
+  .summary-card h2 {
+    font-size: 22px;
+  }
+
+  .summary-card.primary h2 {
+    font-size: 31px;
+  }
+
+  .backup-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="My Expense - Offline expense manager">
+  <title>My Expense</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PERSONAL FINANCE</div>
+        <h1>My Expense<span>.</span></h1>
+        <p class="muted">Your money, under control.</p>
+      </div>
+      <div class="app-icon">₹</div>
+    </header>
+
+    <main>
+      <section class="summary-grid">
+        <article class="summary-card primary">
+          <span class="card-label">Total spending</span>
+          <h2 id="totalAmount">₹0</h2>
+          <span class="card-note">All recorded expenses</span>
+        </article>
+
+        <article class="summary-card">
+          <span class="card-label">This month</span>
+          <h2 id="monthAmount">₹0</h2>
+          <span class="card-note">Current month spending</span>
+        </article>
+
+        <article class="summary-card">
+          <span class="card-label">Recurring / month</span>
+          <h2 id="recurringAmount">₹0</h2>
+          <span class="card-note">Marked monthly</span>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TRACK YOUR MONEY</div>
+            <h2>Add an expense</h2>
+          </div>
+        </div>
+
+        <form id="expenseForm">
+          <div class="field">
+            <label for="title">Expense name</label>
+            <input id="title" type="text" placeholder="e.g. Groceries" maxlength="60" required>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <input id="amount" type="number" placeholder="0.00" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" required>
+          </div>
+
+          <label class="check-row">
+            <input id="recurring" type="checkbox">
+            <span>
+              <strong>Recurring expense</strong>
+              <small>Mark this expense as monthly</small>
+            </span>
+          </label>
+
+          <button class="primary-button" type="submit">+ Add expense</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="history-heading">
+          <div>
+            <div class="eyebrow">YOUR RECORDS</div>
+            <h2>Expense history</h2>
+          </div>
+          <span class="count" id="expenseCount">0 records</span>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search expenses...">
+        </div>
+
+        <div class="filter-row">
+          <select id="monthFilter">
+            <option value="all">All months</option>
+          </select>
+
+          <select id="typeFilter">
+            <option value="all">All expenses</option>
+            <option value="recurring">Recurring</option>
+            <option value="one-time">One-time</option>
+          </select>
+        </div>
+
+        <div id="expenseList" class="expense-list"></div>
+      </section>
+
+      <section class="panel backup-panel">
+        <div>
+          <div class="eyebrow">YOUR DATA</div>
+          <h2>Backup & restore</h2>
+          <p class="muted">Save your records as a JSON file or restore a previous backup.</p>
+        </div>
+
+        <div class="backup-actions">
+          <button type="button" class="secondary-button" id="exportBtn">↓ Export backup</button>
+          <button type="button" class="secondary-button" id="importBtn">↑ Import backup</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>MY EXPENSE</span>
+      <span>Private. Simple. Offline.</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
